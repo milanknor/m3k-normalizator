@@ -25,11 +25,17 @@ jobs:
       - name: Build AU + VST3
         run: cmake --build build --config Release --target M3KNormalizator_AU M3KNormalizator_VST3 --parallel 3
 
+      - name: Ad-hoc sign (free, prevents "damaged" error)
+        run: |
+          codesign --force --deep -s - "build/M3KNormalizator_artefacts/Release/AU/M3K Normalizator.component" || true
+          codesign --force --deep -s - "build/M3KNormalizator_artefacts/Release/VST3/M3K Normalizator.vst3" || true
+
       - name: Collect artefacts
         run: |
           mkdir -p out
           cp -R "build/M3KNormalizator_artefacts/Release/AU/"*.component out/ 2>/dev/null || true
           cp -R "build/M3KNormalizator_artefacts/Release/VST3/"*.vst3 out/ 2>/dev/null || true
+          cp INSTALL-macOS.md out/ 2>/dev/null || true
           ls -R out
 
       - name: Upload artefacts
