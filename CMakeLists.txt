@@ -12,7 +12,7 @@ juce_add_plugin(M3KNormalizator
     COMPANY_NAME "Milan Knor"
     PLUGIN_MANUFACTURER_CODE Mlan
     PLUGIN_CODE M3kn
-    FORMATS VST3 Standalone
+    FORMATS AU VST3 Standalone
     PRODUCT_NAME "M3K Normalizator"
     ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Source/icon.png"
     ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Source/icon.png"

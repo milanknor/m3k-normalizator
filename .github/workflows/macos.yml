@@ -1,0 +1,40 @@
+name: macOS build (AU + VST3)
+
+on:
+  push:
+    branches: [ main, master ]
+    paths-ignore: [ '**.md', 'installer/**', 'verify_*.py' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14   # Apple Silicon runner
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch JUCE 8.0.13
+        run: git clone --depth 1 --branch 8.0.13 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: Configure (universal arm64 + x86_64)
+        run: >
+          cmake -B build -G Xcode
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+
+      - name: Build AU + VST3
+        run: cmake --build build --config Release --target M3KNormalizator_AU M3KNormalizator_VST3 --parallel 3
+
+      - name: Collect artefacts
+        run: |
+          mkdir -p out
+          cp -R "build/M3KNormalizator_artefacts/Release/AU/"*.component out/ 2>/dev/null || true
+          cp -R "build/M3KNormalizator_artefacts/Release/VST3/"*.vst3 out/ 2>/dev/null || true
+          ls -R out
+
+      - name: Upload artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: M3K-Normalizator-macOS
+          path: out
+          if-no-files-found: error
