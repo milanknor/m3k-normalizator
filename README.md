@@ -1,5 +1,23 @@
 # M3K Normalizator
 
+> ### ⚠️ This repository is no longer developed — the successor is **M3K Normalizer**
+>
+> Development continues in a rewritten version called **M3K Normalizer**, which is
+> free but **closed source**. The reason is licensing: since JUCE 9 the free tier is
+> AGPLv3, so distributing a binary means publishing the source, and keeping it
+> closed would require a paid JUCE licence. The rewrite therefore dropped JUCE for
+> [iPlug2](https://github.com/iPlug2/iPlug2) (zlib-style licence), which allows a
+> free closed-source plugin. The audio engine was ported 1:1 and verified against
+> the same references.
+>
+> **Download the current version** (free, Windows, VST3 + standalone):
+> **https://m3ksoft.cz/normalizer.html**
+>
+> This repository stays public and read-only: the code here was distributed under
+> AGPL-3.0, so it remains available. **Issues stay open** — bug reports and feature
+> requests for the current version are welcome here, or by e-mail to
+> info@m3ksound.cz.
+
 Real-time LUFS loudness normalizer and metering plugin for Windows.  
 Available as **VST3** (for DAWs) and **Standalone** desktop application.
 
@@ -39,7 +57,10 @@ You can also select any other input device instead of VB-Cable.
 
 ## Download
 
-See [Releases](../../releases) for the latest pre-built VST3 + Standalone ZIP.
+**Current version: https://m3ksoft.cz/normalizer.html** (M3K Normalizer, free).
+
+[Releases](../../releases) here only hold the last AGPL builds of this older
+M3K Normalizator and are not updated any more.
 
 ## Building from source
 
